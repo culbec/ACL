@@ -32,7 +32,8 @@ def download(
     timeout: float = 60,
     retries: int = 3,
 ) -> None:
-    """Fetch the schema + both split files. Writes via `.part` so a failed run leaves no corrupt file.
+    """
+    Fetch the schema + both split files. Writes via `.part` so a failed run leaves no corrupt file.
 
     Raises RuntimeError listing every file that still failed after `retries` attempts.
     """
@@ -87,7 +88,8 @@ def columns(raw_dir: Path = RAW_DIR, target: str = TARGET) -> list[str]:
 
 
 def load(raw_dir: Path = RAW_DIR, target: str = TARGET, positive: str = POSITIVE) -> pd.DataFrame:
-    """Both official files in one frame; `split` column marks train/test, target is 0/1.
+    """
+    Both official files in one frame; `split` column marks train/test, target is 0/1.
 
     Raw values only: missing values (`?`) are NaN, no rows dropped. Cleaning happens in the EDA.
     """

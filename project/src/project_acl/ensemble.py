@@ -19,10 +19,12 @@ SEED = 42
 
 
 def build(X, y, n_members: int = 100, max_depth: int = 5, tree_features: float = 0.3, lr_features: float = 0.5) -> dict:
-    """Fit both ensembles on the same data. Returns {"RF": ..., "LR": ...}.
+    """
+    Fit both ensembles on the same data. Returns {"RF": ..., "LR": ...}.
 
     Trees: depth 5 with 30% of the columns per split, so members reach about LR-member F1 (default `sqrt`, ~10 of
     104 columns, gave many members that almost never predict `>50K`).
+    
     LR members standardise their own bootstrap sample + feature subset (scaler inside each member), so coefficients
     are comparable across features and `lbfgs` converges on the raw capital-gain scale.
     """
@@ -57,7 +59,8 @@ def member_proba(model, X) -> np.ndarray:
 
 
 def node_logit(tree) -> np.ndarray:
-    """Class-1 log-odds at every node, Laplace-smoothed `(p n + 1) / (n + 2)` so pure nodes stay finite.
+    """
+    Class-1 log-odds at every node, Laplace-smoothed `(p n + 1) / (n + 2)` so pure nodes stay finite.
 
     `n` is the bootstrap-weighted sample count; `tree_.value` is normalised or counts depending on sklearn version.
     """
@@ -69,7 +72,8 @@ def node_logit(tree) -> np.ndarray:
 
 
 def tree_contributions(tree, X) -> np.ndarray:
-    """Saabas path decomposition in log-odds space, shape (samples, features). Rows sum to `logit(leaf) - logit(root)`.
+    """
+    Saabas path decomposition in log-odds space, shape (samples, features). Rows sum to `logit(leaf) - logit(root)`.
 
     Each non-root node carries `logit(node) - logit(parent)` (see `node_logit`), credited to the parent's split feature;
     a sample's contribution is the sum over the nodes on its decision path.
@@ -91,7 +95,8 @@ def tree_contributions(tree, X) -> np.ndarray:
 
 
 def lr_contributions(pipe, X) -> np.ndarray:
-    """`coef_f * (x_f - mean_f)` in log-odds space on standardised inputs, shape (samples, member features).
+    """
+    `coef_f * (x_f - mean_f)` in log-odds space on standardised inputs, shape (samples, member features).
 
     `mean_f` is the member's own training mean, so rows sum to `logit(x) - logit(mean)`.
     """
@@ -101,10 +106,12 @@ def lr_contributions(pipe, X) -> np.ndarray:
 
 
 def member_contributions(model, X, dtype=np.float32) -> np.ndarray:
-    """phi[m, i, f]: contribution of feature f to member m's class-1 score on sample i.
+    """
+    phi[m, i, f]: contribution of feature f to member m's class-1 score on sample i.
 
     Features a member never sees get 0. Both member types are in log-odds space, so raw values are comparable
     across ensembles (tree leaves are Laplace-smoothed, LR inputs standardised).
+    
     float32 keeps the full test set (100 x 16k x ~100) under 1 GB.
     """
     X = np.asarray(X, dtype=float)

@@ -43,7 +43,8 @@ def read(path: Path = PROCESSED) -> pd.DataFrame:
 def encode(
     df: pd.DataFrame, target: str = TARGET, exclude: list[str] = EXCLUDED
 ) -> tuple[pd.DataFrame, pd.Series, dict[str, str]]:
-    """Drop `exclude`, one-hot categoricals (`col=value`). Missing values -> all-zero dummies.
+    """
+    Drop `exclude`, one-hot categoricals (`col=value`). Missing values -> all-zero dummies.
 
     Rows with missing values stay: the EDA shows they are not missing at random, and an all-zero one-hot group
     encodes "unknown" without imputing a value. Both `education` and `education-num` stay: they are the same

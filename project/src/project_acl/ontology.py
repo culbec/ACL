@@ -63,7 +63,8 @@ def load(path: Path = OWL_PATH):
 
 @cache
 def _lookup(path: Path = OWL_PATH) -> tuple[dict[str, dict[int, str]], frozenset[str], dict[str, float]]:
-    """(feature -> {1: top, 2: leaf}, protected features, concept -> IC), read from the OWL file.
+    """
+    (feature -> {1: top, 2: leaf}, protected features, concept -> IC), read from the OWL file.
 
     Cached: the OWL file is parsed once per path.
     """

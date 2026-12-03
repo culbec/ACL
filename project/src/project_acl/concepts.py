@@ -17,7 +17,9 @@ PROTECTED_VIEW = "protected"
 
 
 def column_concepts(columns, source: dict[str, str], level: int | str) -> np.ndarray:
-    """Concept of every encoded column at level 1 (top), 2 (leaf) or `PROTECTED_VIEW`. None = outside the ontology.
+    """
+    Concept of every encoded column at level 1 (top), 2 (leaf) or `PROTECTED_VIEW`.    
+    None = outside the ontology.
 
     A one-hot column such as `occupation=Sales` takes the concept of its source feature `occupation`.
     """
@@ -27,7 +29,9 @@ def column_concepts(columns, source: dict[str, str], level: int | str) -> np.nda
 
 
 def concept_vectors(phi: np.ndarray, labels: np.ndarray) -> tuple[np.ndarray, list[str]]:
-    """c_m(x, k) = sum of |phi_m(x, f)| over the columns f of concept k, normalised to sum to 1 per member and sample.
+    """
+    c_m(x, k) = sum of |phi_m(x, f)| over the columns f of concept k,
+    normalised to sum to 1 per member and sample.
 
     Absolute values are used because a concept matters to a member whether it pushes towards >50K or away from it.
     Columns labelled None are dropped. Returns v (members, samples, concepts) and the concept names (sorted).
@@ -42,12 +46,15 @@ def concept_vectors(phi: np.ndarray, labels: np.ndarray) -> tuple[np.ndarray, li
 
 
 def mean_kendall(v: np.ndarray, chunk: int = 2000) -> np.ndarray:
-    """Mean pairwise Kendall tau-b between the members' concept vectors, per sample.
+    """
+    Mean pairwise Kendall tau-b between the members' concept vectors, per sample.
 
     For one concept vector, build the sign vector `sign(v_i - v_j)` over all concept pairs i < j (ties give 0).
+    
     Kendall tau-b of two vectors is the cosine between their sign vectors. After scaling every sign vector to unit
     length, the sum of the cosines over all member pairs equals (|sum of unit vectors|^2 - sum of |unit vector|^2) / 2,
     so the mean over the 4950 member pairs needs no loop over pairs.
+    
     Members whose concept vector is constant (no ranking) are left out; the result is NaN if fewer than two remain.
     Samples are processed in chunks to bound memory.
     """
@@ -67,7 +74,8 @@ def mean_kendall(v: np.ndarray, chunk: int = 2000) -> np.ndarray:
 
 
 def agreement(v: np.ndarray) -> pd.DataFrame:
-    """Per-sample agreement between the members of one ensemble:
+    """
+    Per-sample agreement between the members of one ensemble:
 
     - `top_agreement`: share of members whose top concept is the most common top concept;
     - `entropy`: entropy of the members' top-concept distribution, divided by log(concepts) so levels compare (0..1);
@@ -95,7 +103,8 @@ def vote_margin(proba: np.ndarray) -> np.ndarray:
 
 
 def camp_difference(v: np.ndarray, proba: np.ndarray) -> np.ndarray:
-    """Mean concept vector of members voting 1 minus that of members voting 0, shape (samples, concepts).
+    """
+    Mean concept vector of members voting 1 minus that of members voting 0, shape (samples, concepts).
 
     Positive values mean the camp voting >50K puts more weight on the concept. NaN where one camp is empty
     (unanimous vote).
@@ -106,7 +115,8 @@ def camp_difference(v: np.ndarray, proba: np.ndarray) -> np.ndarray:
 
 
 def permutation_drop(model, X, y, labels: np.ndarray, concepts: list[str], seed: int = ensemble.SEED) -> np.ndarray:
-    """Faithfulness check: accuracy drop of every member when all columns of one concept are permuted together.
+    """
+    Faithfulness check: accuracy drop of every member when all columns of one concept are permuted together.
 
     The same row permutation is applied to every column of the concept, so a one-hot group still has exactly one
     active column per row. Shape (members, concepts).
