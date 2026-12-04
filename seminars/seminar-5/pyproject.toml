@@ -1,0 +1,10 @@
+[project]
+name = "seminar-5"
+version = "0.1.0"
+description = "ACL Seminar 5: Basic small ranked retrieval system"
+readme = "README.md"
+requires-python = ">=3.14.10"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "nltk>=3.10.4",
+]
